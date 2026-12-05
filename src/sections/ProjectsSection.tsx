@@ -1,4 +1,3 @@
-
 import {
     useCallback,
     useEffect,
@@ -303,8 +302,6 @@ export default function App() {
                 </div>
             )}
 
-
-
             {/* Main project information */}
             <main className="portfolio-main" id="work">
                 <div
@@ -335,24 +332,34 @@ export default function App() {
                         {displayedProject.description}
                     </p>
 
-                    {displayedProject.url ? (
-                        <a
-                            className="portfolio-project-link"
-                            href={displayedProject.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            EXPLORE PROJECT
-                            <span className="project-link-icon">
-                                ↗
-                            </span>
-                        </a>
-                    ) : (
-                        <div className="portfolio-coming-soon">
-                            <span className="coming-soon-dot" />
-                            PROJECT IN DEVELOPMENT
-                        </div>
-                    )}
+                    {/* Project actions */}
+                    <div className="portfolio-project-actions">
+                        {displayedProject.id === "issho" && (
+                            <div className="portfolio-coming-soon">
+                                <span className="coming-soon-dot" />
+                                PROJECT IN DEVELOPMENT
+                            </div>
+                        )}
+
+                        {displayedProject.url && (
+                            <a
+                                className="portfolio-project-link"
+                                href={displayedProject.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`Explore ${displayedProject.name} project (opens in a new tab)`}
+                            >
+                                <span>EXPLORE PROJECT</span>
+
+                                <span
+                                    className="project-link-icon"
+                                    aria-hidden="true"
+                                >
+                                    ↗
+                                </span>
+                            </a>
+                        )}
+                    </div>
                 </div>
             </main>
 
