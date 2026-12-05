@@ -36,7 +36,7 @@ const projects: Project[] = [
             "A Japan-focused platform helping people break out of everyday routines through small, meaningful experiences.",
         category: "PERSONAL PROJECT / NEXT.JS / TYPESCRIPT",
         image: "/images/issho-main-bg.png",
-        url: null,
+        url: "https://issho-sepia.vercel.app/",
         accent: "#f2c8b7",
     },
     {
